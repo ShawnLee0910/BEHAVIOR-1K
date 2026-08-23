@@ -964,7 +964,6 @@ class CuRoboMotionGenerator:
         for ee_link_name, obj in attached_obj.items():
             assert isinstance(obj, RigidDynamicPrim), "attached_object should be a RigidDynamicPrim object"
             obj_paths = [geom.prim_path for geom in obj.collision_meshes.values()]
-            assert len(obj_paths) <= 32, f"Expected obj_paths to be at most 32, got: {len(obj_paths)}"
 
             position, quaternion = self.robot.links[ee_link_name].get_position_orientation()
             # xyzw to wxyz
